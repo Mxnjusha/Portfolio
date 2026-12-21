@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zomato AI Analyst: Plain-English Questions to SQL — Manjusha K</title>
+<meta name="description" content="A lot of an analyst’s day goes on “quick pulls”: simple questions that need a query, a chart and a reply. I built an AI analyst that handles those. Ask in ">
+<link rel="icon" href="../avatar/head.webp">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.SITE_ROOT="../";</script>
+</head>
+<body class="role-analyst cursor-on" data-page="works">
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="frame">
+<div class="frame-mask" aria-hidden="true"></div>
+<div id="bg-particles"></div>
+
+<nav aria-label="Main">
+  <div class="nav-pill">
+    <a href="../index.html" class="wordmark" aria-label="Manjusha K, home">mk<span class="ink">.</span></a>
+    <a class="nav-link" href="../index.html" data-page="home"><sup>1</sup><span class="roll"><span>Home</span><span aria-hidden="true">Home</span></span></a>
+    <a class="nav-link" href="../about.html" data-page="about"><sup>2</sup><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
+    <a class="nav-link" href="../works.html" data-page="works"><sup>3</sup><span class="roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+    <a class="nav-link" href="../contact.html" data-page="contact"><sup>4</sup><span class="roll"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
+  </div>
+  <div class="nav-roles" role="group" aria-label="Show my work as">
+    <span class="nr-label">view as</span>
+    <button class="tab" data-role="research"><span class="tdot dot-research"></span>Research</button>
+    <button class="tab" data-role="analyst"><span class="tdot dot-analyst"></span>Data</button>
+    <button class="tab" data-role="ai"><span class="tdot dot-ai"></span>AI</button>
+  </div>
+  <div class="nav-right">
+    <a class="icon-btn" href="https://www.linkedin.com/in/mxnjushaa/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+    <a class="icon-btn" href="https://github.com/Mxnjusha" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <div class="status-pill nav-status"><span class="s-dot"></span>Open to new roles</div>
+    <a class="btn-dark" href="mailto:manjushamukundan31@gmail.com"><span class="roll lbl"><span>Contact Me</span><span aria-hidden="true">Contact Me</span></span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V14H2V4h4.5"/></svg></a>
+  </div>
+</nav>
+
+<main id="root" class="page-main">
+<header class="case-head reveal">
+  <h1>Zomato AI Analyst: Plain-English Questions to SQL</h1>
+  <span class="case-pill">Shipped</span>
+</header>
+<div class="browser reveal">
+  <div class="b-chrome">
+    <div class="b-tabs" role="tablist" aria-label="Case study sections">
+      <div class="b-dots" aria-hidden="true"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+      <button class="b-tab on" type="button" role="tab" aria-selected="true" data-target="s0"><span class="fav" aria-hidden="true">🍽️</span>Overview</button>
+<button class="b-tab" type="button" role="tab" aria-selected="false" data-target="s1"><span class="fav" aria-hidden="true">🍽️</span>How it works</button>
+<button class="b-tab" type="button" role="tab" aria-selected="false" data-target="s2"><span class="fav" aria-hidden="true">🍽️</span>Testing</button>
+<button class="b-tab" type="button" role="tab" aria-selected="false" data-target="s3"><span class="fav" aria-hidden="true">🍽️</span>Insight</button>
+    </div>
+    <div class="b-bar" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="opacity:.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.5h-2.5"/></svg>
+      <div class="b-url"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 7V5a3 3 0 1 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5A1.5 1.5 0 0 1 11.5 15h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7zm1.5 0h3V5a1.5 1.5 0 1 0-3 0z"/></svg><span id="b-url-text">Project Overview</span></div>
+    </div>
+  </div>
+  <article class="b-body" aria-label="Zomato AI Analyst: Plain-English Questions to SQL case study">
+      <section class="cs-sec" id="s0" data-name="Project Overview">
+        <div class="cs-badge"><sup>1</sup>Overview</div>
+        <h2>Quick pulls, without the queue.</h2>
+        <p>A lot of an analyst’s day goes on “quick pulls”: simple questions that need a query, a chart and a reply. I built an AI analyst that handles those. Ask in plain English and get a chart, a one-line takeaway and the SQL behind it, so analysts can verify every answer.</p>
+        <ul class="cs-meta"><li><span>Type:</span>AI analytics tool</li>
+<li><span>Data:</span>Zomato restaurants dataset, 9,551 restaurants in SQLite</li>
+<li><span>Tools:</span>Python, SQLite, Streamlit, Plotly, Gemini API</li>
+<li><span>Date:</span>Dec 2026</li></ul>
+      </section>
+      <figure class="cs-stat" style="--c:#1D9E75" aria-label="37, not 15: what testing caught in the AI’s own summary">
+        <span class="cover-emoji" aria-hidden="true">🍽️</span>
+        <span class="cover-stat">37, not 15</span>
+        <figcaption class="cover-cap">what testing caught in the AI’s own summary</figcaption>
+      </figure>
+<section class="cs-sec" id="s1" data-name="How it works">
+        <div class="cs-badge"><sup>2</sup>How it works</div>
+        <h3>Question in, chart out.</h3>
+        <p class="cs-flow">question → Gemini writes SQL → safety check → read-only database → chart</p>
+      </section>
+<section class="cs-sec" id="s2" data-name="Testing">
+        <div class="cs-badge"><sup>3</sup>Testing</div>
+        <h3>What testing taught me.</h3>
+        <ul class="cs-list"><li>AI-written SQL can’t be trusted blindly, so I added two safety layers: a validator that allows only SELECT, and a read-only database connection.</li><li>My own safety filter blocked a harmless REPLACE() function. Testing the guardrails matters as much as building them.</li><li>The same question gave two different top-5 lists. The cause was a genuine tie that two generated queries broke differently. The fix was a clean cuisine table plus explicit tiebreaker rules.</li><li>The AI’s summary said “15 restaurants have 3,000+ votes”. The real answer was 37, because it only saw the first 15 rows. I fixed it by telling it the true row count.</li></ul>
+      </section>
+<section class="cs-sec" id="s3" data-name="Insight">
+        <div class="cs-badge"><sup>4</sup>Insight</div>
+        <h3>“India” mostly means Delhi NCR.</h3>
+        <p>New Delhi, Gurgaon and Noida hold 89% of India’s restaurants in this dataset, so “India” averages are mostly Delhi NCR averages.</p><div class="cs-tags"><span class="ptag">Python</span><span class="ptag">SQLite</span><span class="ptag">Gemini API</span><span class="ptag">Streamlit</span><span class="ptag">Plotly</span></div><div class="cs-links"><a class="btn-dark" href="https://github.com/Mxnjusha/zomato-ai-analyst" target="_blank" rel="noopener">Code on GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V14H2V4h4.5"/></svg></a></div>
+      </section>
+  </article>
+</div>
+<section class="more" aria-label="More works">
+  <div class="label">// more works</div>
+  <div class="works-grid">
+    <a class="work reveal" href="orma.html">
+      <div class="cover" style="--c:#7F77DD">
+        <span class="cover-role"><span class="tdot" style="background:#7F77DD"></span>Research Analyst</span>
+        <span class="cover-emoji" aria-hidden="true">📞</span>
+        <span class="cover-stat">Top 500</span>
+        <span class="cover-cap">finalist, India Runs on Voice Grand Finale</span>
+      </div>
+      <div class="work-t">Orma: A Voice-First Medicine Record for Elders</div>
+      <div class="work-c">Voice Product</div>
+    </a>
+    <a class="work reveal" href="ev-air-quality.html">
+      <div class="cover" style="--c:#7F77DD">
+        <span class="cover-role"><span class="tdot" style="background:#7F77DD"></span>Research Analyst</span>
+        <span class="cover-emoji" aria-hidden="true">⚡</span>
+        <span class="cover-stat">3</span>
+        <span class="cover-cap">policy scenarios forecast</span>
+      </div>
+      <div class="work-t">EV Adoption &amp; Air Quality Analysis</div>
+      <div class="work-c">Research &amp; Forecasting</div>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-bottom">
+    <p class="copy">Copyright © 2026 by Manjusha K · Bengaluru, India</p>
+    <ul class="foot-links">
+      <li><a href="https://www.linkedin.com/in/mxnjushaa/" target="_blank" rel="noopener"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a></li>
+      <li><a href="https://github.com/Mxnjusha" target="_blank" rel="noopener"><span class="roll"><span>GitHub</span><span aria-hidden="true">GitHub</span></span></a></li>
+      <li><a href="mailto:manjushamukundan31@gmail.com"><span class="roll"><span>Email</span><span aria-hidden="true">Email</span></span></a></li>
+      <li><a href="../about.html#resume"><span class="roll"><span>Resume</span><span aria-hidden="true">Resume</span></span></a></li>
+    </ul>
+    <p class="foot-egg">currently: following rabbit holes · no datasets were harmed</p>
+  </div>
+</footer>
+</div><!-- /.frame -->
+
+<script src="../js/data.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/avatar.js"></script>
+<script>
+
+const tabsEl=[...document.querySelectorAll('.b-tab')], secs=tabsEl.map(t=>document.getElementById(t.dataset.target)), urlT=document.getElementById('b-url-text');
+const smooth=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+tabsEl.forEach(t=>t.addEventListener('click',()=>document.getElementById(t.dataset.target).scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})));
+function mark(){ const y=innerHeight*0.38; let cur=0; secs.forEach((s,k)=>{ if(s.getBoundingClientRect().top<=y) cur=k; });
+  tabsEl.forEach((t,k)=>{ t.classList.toggle('on',k===cur); t.setAttribute('aria-selected',k===cur?'true':'false'); }); urlT.textContent=secs[cur].dataset.name; }
+addEventListener('scroll',mark,{passive:true}); mark();
+
+MK.start();
+</script>
+</body>
+</html>
